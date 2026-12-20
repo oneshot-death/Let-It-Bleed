@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tube"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tube"]
+emission_enabled = true
+emission = Color(0.123163484, 0.45228404, 0.6784593, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tube"]
+
+[node name="TubeLight" type="MeshInstance3D"]
+mesh = SubResource("CapsuleMesh_tube")
+surface_material_override/0 = SubResource("StandardMaterial3D_tube")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("CapsuleShape3D_tube")
