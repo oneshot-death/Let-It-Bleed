@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Let It Bleed"
-run/main_scene="uid://crprhip3jc6p0"
+run/main_scene="uid://cmr6gx04nernq"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
