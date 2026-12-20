@@ -37,7 +37,58 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:bathroom floor": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:bedroom floor": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:gutters_001": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:gutters_002": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:gutters_003": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:gutters_004": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:kitchen floor": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:living room floor": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:master bedroom floor": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:porch ": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:porch front steps": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:walls": {
+"generate/physics": true,
+"physics/shape_type": 2
+}
+}
+}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
