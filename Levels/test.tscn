@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bjtc1ox4h6n4c" path="res://Assets/Terminal/Terminus (TTF) 500.ttf" id="5_afen0"]
 [ext_resource type="Theme" path="res://UI/MCQ/mcq_theme.tres" id="6_mcqtheme"]
 [ext_resource type="Texture2D" uid="uid://uskoy2s0gdy0" path="res://Assets/Paper/splatter_pixabay.svg" id="7_mkyii"]
-[ext_resource type="Script" path="res://UI/MCQ/misprint_splatter.gd" id="8_misprint"]
+[ext_resource type="Script" uid="uid://bfmsvextfjm4k" path="res://UI/MCQ/misprint_splatter.gd" id="8_misprint"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f87w0"]
 shader = ExtResource("1_uvd1l")
