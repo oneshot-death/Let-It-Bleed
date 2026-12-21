@@ -22,4 +22,10 @@ spot_range = 6.0
 spot_attenuation = -1.0
 spot_angle = 65.0
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+light_color = Color(0.9411765, 0.9019608, 0.54901963, 1)
+light_energy = 0.15
+omni_range = 3.0
+
 [editable path="Sketchfab_Scene"]

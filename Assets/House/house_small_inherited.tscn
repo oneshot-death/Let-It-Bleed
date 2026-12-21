@@ -20,7 +20,7 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lrc2e"]
 sky_top_color = Color(0.5058824, 0.7607843, 0.96862745, 1)
-energy_multiplier = 0.1
+energy_multiplier = 0.2
 
 [sub_resource type="Sky" id="Sky_7s6kc"]
 sky_material = SubResource("ProceduralSkyMaterial_lrc2e")
