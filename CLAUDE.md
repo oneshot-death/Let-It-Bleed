@@ -59,6 +59,10 @@ Not built yet: the minigame of the day, going to bed, any day system, music, amb
 
 This plan is direction, not approval to build. Check anything undecided with the user.
 
+## Visual direction
+- Lighting is harsh throughout the game: the separation between lights and their surroundings must look harsh. This applies to every scene, not just the house.
+- The exact look (light shape, glow, shadow settings) is still being explored by the user. Ask before choosing values.
+
 ## Architecture (as built; checked 2026-12-17)
 This describes what the code does today, not the plan above. If it disagrees with the code, trust the code and update this section.
 

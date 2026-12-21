@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://0vu3c4bp7wmh"]
+
+[ext_resource type="PackedScene" uid="uid://88edbc218dtb" path="res://Assets/Lighting/modern_chandelier.glb" id="1_bulb"]
+[ext_resource type="Material" uid="uid://cbtv1smerfsrd" path="res://Assets/Lighting/lighting.tres" id="2_light"]
+
+[node name="BulbChandelier" type="Node3D"]
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_bulb")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, -2.60967, 0)
+
+[node name="Object_2" parent="Sketchfab_Scene/Sketchfab_model/Chandelier_obj_cleaner_materialmerger_gles" index="0"]
+surface_material_override/0 = ExtResource("2_light")
+
+[node name="Object_7" parent="Sketchfab_Scene/Sketchfab_model/Chandelier_obj_cleaner_materialmerger_gles" index="5"]
+surface_material_override/0 = ExtResource("2_light")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Sketchfab_Scene"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 3.25, 0)
+light_color = Color(0.9411765, 0.9019608, 0.54901963, 1)
+shadow_enabled = true
+spot_range = 3.5
+spot_attenuation = -1.0
+
+[editable path="Sketchfab_Scene"]
