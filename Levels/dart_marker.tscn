@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgmnm3jrjrrtp"]
+
+[ext_resource type="Shader" uid="uid://ds4iragsvf7qv" path="res://Shaders/dart_marker.gdshader" id="1_marker"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_marker"]
+render_priority = 0
+shader = ExtResource("1_marker")
+shader_parameter/centre_color = Color(1, 0.8, 0, 1)
+shader_parameter/edge_color = Color(1, 0.1, 0, 1)
+shader_parameter/centre_brightness = 9.0
+shader_parameter/edge_brightness = 2.5
+shader_parameter/glow_amount = 0.5
+shader_parameter/dot_size = 0.5
+shader_parameter/edge_start = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_marker"]
+material = SubResource("ShaderMaterial_marker")
+size = Vector2(0.018, 0.018)
+
+[node name="DartMarker" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_marker")

@@ -86,7 +86,7 @@ func stick_dart() -> void:
 	var dart=dart_scene.instantiate()
 	thrown_darts.add_child(dart)
 	dart.global_position=ray.get_collision_point()
-	#the dart model's tip is its origin and points along -Z, like the camera
-	dart.look_at(dart.global_position-player.camera.global_basis.z)
+	#lies flat against whatever it hit
+	dart.look_at(dart.global_position-ray.get_collision_normal(),player.camera.global_basis.y)
 	if thrown_darts.get_child_count()>max_darts:
 		thrown_darts.get_child(0).queue_free()
