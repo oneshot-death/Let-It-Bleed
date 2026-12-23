@@ -7,8 +7,10 @@ const JUMP_VELOCITY = 4.5
 var mouse_motion=Vector2.ZERO
 var classroom_loaded:bool=false
 var game_over_maybe:bool=false
+var movement_locked:bool=false #set by darts.gd: looking around still works, walking doesn't
 
 @onready var camerapivot:Node3D=$CameraPivot
+@onready var camera:Camera3D=$CameraPivot/Camera3D
 @onready var game_over_screen:Control=$"../GameOverScreen"
 
 @export var rotation_speed_degrees:float=2
@@ -26,6 +28,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if classroom_loaded==false:
 		handle_camera_rotation()
+	if movement_locked:
+		return
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -75,7 +79,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 			mouse_motion=-event.relative*0.001
-	if Input.is_action_just_pressed("ui_cancel"):
+	if Input.is_action_just_pressed("ui_cancel") and not movement_locked:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE 
 		
 func handle_camera_rotation() -> void:

@@ -1,0 +1,971 @@
+[gd_scene load_steps=10 format=3 uid="uid://cqgqwprtf4ys7"]
+
+[ext_resource type="Script" uid="uid://dqpq73mkcw02v" path="res://Levels/darts.gd" id="1_7qyie"]
+[ext_resource type="PackedScene" uid="uid://5cavu54kj3ax" path="res://Assets/Darts/dart.glb" id="2_6vgo8"]
+[ext_resource type="PackedScene" uid="uid://g0rrfwspioyo" path="res://Assets/Darts/dartboard.glb" id="3_87g38"]
+[ext_resource type="Script" uid="uid://lh62pepb2fm8" path="res://Levels/score_zone.gd" id="4_l0t0e"]
+[ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="5_g25qx"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jkfmt"]
+height = 0.025
+radius = 0.2265
+
+[sub_resource type="Environment" id="Environment_f40ic"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 0.0
+glow_intensity = 0.6
+glow_strength = 0.9
+glow_blend_mode = 0
+glow_hdr_threshold = 0.9
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cufeg"]
+blend_mode = 1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1hjbx"]
+viewport_path = NodePath("ScoreUI/SubViewport")
+
+[node name="Darts" type="Node3D"]
+script = ExtResource("1_7qyie")
+dart_scene = ExtResource("2_6vgo8")
+
+[node name="Board" type="Node3D" parent="." instance=ExtResource("3_87g38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0125)
+
+[node name="BoardBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoardBody"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.0125)
+shape = SubResource("CylinderShape3D_jkfmt")
+
+[node name="ScoreZones" type="Node3D" parent="."]
+
+[node name="Singles" type="Node3D" parent="ScoreZones"]
+
+[node name="Single20" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 20
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.015330577, 0.09679346, -0.010243789, 0.097463146, -0.0051289233, 0.097865686, 0, 0.098, 0.0051289233, 0.097865686, 0.010243789, 0.097463146, 0.015330577, 0.09679346, 0.0025029515, 0.015803015, 0.0016724555, 0.015912352, 0.00083737535, 0.015978074, 0, 0.016, -0.00083737535, 0.015978074, -0.0016724555, 0.015912352, -0.0025029515, 0.015803015)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.025185948, 0.15901783, -0.016829083, 0.16011803, -0.008426089, 0.16077936, 0, 0.161, 0.008426089, 0.16077936, 0.016829083, 0.16011803, 0.025185948, 0.15901783, 0.016738487, 0.105682656, 0.011184546, 0.10641385, 0.005599947, 0.10685336, 0, 0.107, -0.005599947, 0.10685336, -0.011184546, 0.10641385, -0.016738487, 0.105682656)
+
+[node name="Single1" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 1
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.015330577, 0.09679346, 0.020375345, 0.09585846, 0.025364265, 0.09466073, 0.030283665, 0.09320354, 0.03512006, 0.09149088, 0.03986019, 0.08952745, 0.044491068, 0.08731864, 0.007263848, 0.014256105, 0.0065077865, 0.014616728, 0.0057338877, 0.014937287, 0.0049442723, 0.015216906, 0.004141105, 0.015454814, 0.0033265871, 0.015650364, 0.0025029515, 0.015803015)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.025185948, 0.15901783, 0.033473782, 0.15748176, 0.041669864, 0.15551406, 0.049751736, 0.1531201, 0.05769724, 0.15030645, 0.0654846, 0.14708081, 0.07309247, 0.14345205, 0.048576985, 0.0953377, 0.04352082, 0.09774936, 0.03834537, 0.0998931, 0.03306482, 0.10176305, 0.027693639, 0.10335406, 0.02224655, 0.1046618, 0.016738487, 0.105682656)
+
+[node name="Single18" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 18
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.044491068, 0.08731864, 0.049, 0.08487049, 0.053374626, 0.08218971, 0.057602953, 0.07928366, 0.061673395, 0.076160304, 0.0655748, 0.07282819, 0.069296464, 0.069296464, 0.0113137085, 0.0113137085, 0.01070609, 0.011890317, 0.010069126, 0.012434336, 0.009404564, 0.012944273, 0.008714225, 0.013418729, 0.008, 0.013856407, 0.007263848, 0.014256105)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07309247, 0.14345205, 0.0805, 0.13943009, 0.08768689, 0.13502596, 0.09463342, 0.13025174, 0.10132058, 0.1251205, 0.10773003, 0.11964631, 0.113844186, 0.113844186, 0.07566042, 0.07566042, 0.07159698, 0.07951649, 0.06733728, 0.08315462, 0.06289302, 0.08656482, 0.058276378, 0.08973775, 0.0535, 0.09266472, 0.048576985, 0.0953377)
+
+[node name="Single4" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 4
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.069296464, 0.069296464, 0.07282819, 0.0655748, 0.076160304, 0.061673395, 0.07928366, 0.057602953, 0.08218971, 0.053374626, 0.08487049, 0.049, 0.08731864, 0.044491068, 0.014256105, 0.007263848, 0.013856407, 0.008, 0.013418729, 0.008714225, 0.012944273, 0.009404564, 0.012434336, 0.010069126, 0.011890317, 0.01070609, 0.0113137085, 0.0113137085)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.113844186, 0.113844186, 0.11964631, 0.10773003, 0.1251205, 0.10132058, 0.13025174, 0.09463342, 0.13502596, 0.08768689, 0.13943009, 0.0805, 0.14345205, 0.07309247, 0.0953377, 0.048576985, 0.09266472, 0.0535, 0.08973775, 0.058276378, 0.08656482, 0.06289302, 0.08315462, 0.06733728, 0.07951649, 0.07159698, 0.07566042, 0.07566042)
+
+[node name="Single13" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 13
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.08731864, 0.044491068, 0.08952745, 0.03986019, 0.09149088, 0.03512006, 0.09320354, 0.030283665, 0.09466073, 0.025364265, 0.09585846, 0.020375345, 0.09679346, 0.015330577, 0.015803015, 0.0025029515, 0.015650364, 0.0033265871, 0.015454814, 0.004141105, 0.015216906, 0.0049442723, 0.014937287, 0.0057338877, 0.014616728, 0.0065077865, 0.014256105, 0.007263848)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.14345205, 0.07309247, 0.14708081, 0.0654846, 0.15030645, 0.05769724, 0.1531201, 0.049751736, 0.15551406, 0.041669864, 0.15748176, 0.033473782, 0.15901783, 0.025185948, 0.105682656, 0.016738487, 0.1046618, 0.02224655, 0.10335406, 0.027693639, 0.10176305, 0.03306482, 0.0998931, 0.03834537, 0.09774936, 0.04352082, 0.0953377, 0.048576985)
+
+[node name="Single6" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 6
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.09679346, 0.015330577, 0.097463146, 0.010243789, 0.097865686, 0.0051289233, 0.098, 6.0007693e-18, 0.097865686, -0.0051289233, 0.097463146, -0.010243789, 0.09679346, -0.015330577, 0.015803015, -0.0025029515, 0.015912352, -0.0016724555, 0.015978074, -0.00083737535, 0.016, 9.797176e-19, 0.015978074, 0.00083737535, 0.015912352, 0.0016724555, 0.015803015, 0.0025029515)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.15901783, 0.025185948, 0.16011803, 0.016829083, 0.16077936, 0.008426089, 0.161, 9.858407e-18, 0.16077936, -0.008426089, 0.16011803, -0.016829083, 0.15901783, -0.025185948, 0.105682656, -0.016738487, 0.10641385, -0.011184546, 0.10685336, -0.005599947, 0.107, 6.5518606e-18, 0.10685336, 0.005599947, 0.10641385, 0.011184546, 0.105682656, 0.016738487)
+
+[node name="Single10" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 10
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.09679346, -0.015330577, 0.09585846, -0.020375345, 0.09466073, -0.025364265, 0.09320354, -0.030283665, 0.09149088, -0.03512006, 0.08952745, -0.03986019, 0.08731864, -0.044491068, 0.014256105, -0.007263848, 0.014616728, -0.0065077865, 0.014937287, -0.0057338877, 0.015216906, -0.0049442723, 0.015454814, -0.004141105, 0.015650364, -0.0033265871, 0.015803015, -0.0025029515)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.15901783, -0.025185948, 0.15748176, -0.033473782, 0.15551406, -0.041669864, 0.1531201, -0.049751736, 0.15030645, -0.05769724, 0.14708081, -0.0654846, 0.14345205, -0.07309247, 0.0953377, -0.048576985, 0.09774936, -0.04352082, 0.0998931, -0.03834537, 0.10176305, -0.03306482, 0.10335406, -0.027693639, 0.1046618, -0.02224655, 0.105682656, -0.016738487)
+
+[node name="Single15" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 15
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.08731864, -0.044491068, 0.08487049, -0.049, 0.08218971, -0.053374626, 0.07928366, -0.057602953, 0.076160304, -0.061673395, 0.07282819, -0.0655748, 0.069296464, -0.069296464, 0.0113137085, -0.0113137085, 0.011890317, -0.01070609, 0.012434336, -0.010069126, 0.012944273, -0.009404564, 0.013418729, -0.008714225, 0.013856407, -0.008, 0.014256105, -0.007263848)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.14345205, -0.07309247, 0.13943009, -0.0805, 0.13502596, -0.08768689, 0.13025174, -0.09463342, 0.1251205, -0.10132058, 0.11964631, -0.10773003, 0.113844186, -0.113844186, 0.07566042, -0.07566042, 0.07951649, -0.07159698, 0.08315462, -0.06733728, 0.08656482, -0.06289302, 0.08973775, -0.058276378, 0.09266472, -0.0535, 0.0953377, -0.048576985)
+
+[node name="Single2" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 2
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.069296464, -0.069296464, 0.0655748, -0.07282819, 0.061673395, -0.076160304, 0.057602953, -0.07928366, 0.053374626, -0.08218971, 0.049, -0.08487049, 0.044491068, -0.08731864, 0.007263848, -0.014256105, 0.008, -0.013856407, 0.008714225, -0.013418729, 0.009404564, -0.012944273, 0.010069126, -0.012434336, 0.01070609, -0.011890317, 0.0113137085, -0.0113137085)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.113844186, -0.113844186, 0.10773003, -0.11964631, 0.10132058, -0.1251205, 0.09463342, -0.13025174, 0.08768689, -0.13502596, 0.0805, -0.13943009, 0.07309247, -0.14345205, 0.048576985, -0.0953377, 0.0535, -0.09266472, 0.058276378, -0.08973775, 0.06289302, -0.08656482, 0.06733728, -0.08315462, 0.07159698, -0.07951649, 0.07566042, -0.07566042)
+
+[node name="Single17" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 17
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.044491068, -0.08731864, 0.03986019, -0.08952745, 0.03512006, -0.09149088, 0.030283665, -0.09320354, 0.025364265, -0.09466073, 0.020375345, -0.09585846, 0.015330577, -0.09679346, 0.0025029515, -0.015803015, 0.0033265871, -0.015650364, 0.004141105, -0.015454814, 0.0049442723, -0.015216906, 0.0057338877, -0.014937287, 0.0065077865, -0.014616728, 0.007263848, -0.014256105)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07309247, -0.14345205, 0.0654846, -0.14708081, 0.05769724, -0.15030645, 0.049751736, -0.1531201, 0.041669864, -0.15551406, 0.033473782, -0.15748176, 0.025185948, -0.15901783, 0.016738487, -0.105682656, 0.02224655, -0.1046618, 0.027693639, -0.10335406, 0.03306482, -0.10176305, 0.03834537, -0.0998931, 0.04352082, -0.09774936, 0.048576985, -0.0953377)
+
+[node name="Single3" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 3
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.015330577, -0.09679346, 0.010243789, -0.097463146, 0.0051289233, -0.097865686, 1.2001539e-17, -0.098, -0.0051289233, -0.097865686, -0.010243789, -0.097463146, -0.015330577, -0.09679346, -0.0025029515, -0.015803015, -0.0016724555, -0.015912352, -0.00083737535, -0.015978074, 1.9594352e-18, -0.016, 0.00083737535, -0.015978074, 0.0016724555, -0.015912352, 0.0025029515, -0.015803015)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.025185948, -0.15901783, 0.016829083, -0.16011803, 0.008426089, -0.16077936, 1.9716814e-17, -0.161, -0.008426089, -0.16077936, -0.016829083, -0.16011803, -0.025185948, -0.15901783, -0.016738487, -0.105682656, -0.011184546, -0.10641385, -0.005599947, -0.10685336, 1.3103721e-17, -0.107, 0.005599947, -0.10685336, 0.011184546, -0.10641385, 0.016738487, -0.105682656)
+
+[node name="Single19" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 19
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.015330577, -0.09679346, -0.020375345, -0.09585846, -0.025364265, -0.09466073, -0.030283665, -0.09320354, -0.03512006, -0.09149088, -0.03986019, -0.08952745, -0.044491068, -0.08731864, -0.007263848, -0.014256105, -0.0065077865, -0.014616728, -0.0057338877, -0.014937287, -0.0049442723, -0.015216906, -0.004141105, -0.015454814, -0.0033265871, -0.015650364, -0.0025029515, -0.015803015)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.025185948, -0.15901783, -0.033473782, -0.15748176, -0.041669864, -0.15551406, -0.049751736, -0.1531201, -0.05769724, -0.15030645, -0.0654846, -0.14708081, -0.07309247, -0.14345205, -0.048576985, -0.0953377, -0.04352082, -0.09774936, -0.03834537, -0.0998931, -0.03306482, -0.10176305, -0.027693639, -0.10335406, -0.02224655, -0.1046618, -0.016738487, -0.105682656)
+
+[node name="Single7" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 7
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.044491068, -0.08731864, -0.049, -0.08487049, -0.053374626, -0.08218971, -0.057602953, -0.07928366, -0.061673395, -0.076160304, -0.0655748, -0.07282819, -0.069296464, -0.069296464, -0.0113137085, -0.0113137085, -0.01070609, -0.011890317, -0.010069126, -0.012434336, -0.009404564, -0.012944273, -0.008714225, -0.013418729, -0.008, -0.013856407, -0.007263848, -0.014256105)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07309247, -0.14345205, -0.0805, -0.13943009, -0.08768689, -0.13502596, -0.09463342, -0.13025174, -0.10132058, -0.1251205, -0.10773003, -0.11964631, -0.113844186, -0.113844186, -0.07566042, -0.07566042, -0.07159698, -0.07951649, -0.06733728, -0.08315462, -0.06289302, -0.08656482, -0.058276378, -0.08973775, -0.0535, -0.09266472, -0.048576985, -0.0953377)
+
+[node name="Single16" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 16
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.069296464, -0.069296464, -0.07282819, -0.0655748, -0.076160304, -0.061673395, -0.07928366, -0.057602953, -0.08218971, -0.053374626, -0.08487049, -0.049, -0.08731864, -0.044491068, -0.014256105, -0.007263848, -0.013856407, -0.008, -0.013418729, -0.008714225, -0.012944273, -0.009404564, -0.012434336, -0.010069126, -0.011890317, -0.01070609, -0.0113137085, -0.0113137085)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.113844186, -0.113844186, -0.11964631, -0.10773003, -0.1251205, -0.10132058, -0.13025174, -0.09463342, -0.13502596, -0.08768689, -0.13943009, -0.0805, -0.14345205, -0.07309247, -0.0953377, -0.048576985, -0.09266472, -0.0535, -0.08973775, -0.058276378, -0.08656482, -0.06289302, -0.08315462, -0.06733728, -0.07951649, -0.07159698, -0.07566042, -0.07566042)
+
+[node name="Single8" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 8
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.08731864, -0.044491068, -0.08952745, -0.03986019, -0.09149088, -0.03512006, -0.09320354, -0.030283665, -0.09466073, -0.025364265, -0.09585846, -0.020375345, -0.09679346, -0.015330577, -0.015803015, -0.0025029515, -0.015650364, -0.0033265871, -0.015454814, -0.004141105, -0.015216906, -0.0049442723, -0.014937287, -0.0057338877, -0.014616728, -0.0065077865, -0.014256105, -0.007263848)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.14345205, -0.07309247, -0.14708081, -0.0654846, -0.15030645, -0.05769724, -0.1531201, -0.049751736, -0.15551406, -0.041669864, -0.15748176, -0.033473782, -0.15901783, -0.025185948, -0.105682656, -0.016738487, -0.1046618, -0.02224655, -0.10335406, -0.027693639, -0.10176305, -0.03306482, -0.0998931, -0.03834537, -0.09774936, -0.04352082, -0.0953377, -0.048576985)
+
+[node name="Single11" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 11
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.09679346, -0.015330577, -0.097463146, -0.010243789, -0.097865686, -0.0051289233, -0.098, -1.8002307e-17, -0.097865686, 0.0051289233, -0.097463146, 0.010243789, -0.09679346, 0.015330577, -0.015803015, 0.0025029515, -0.015912352, 0.0016724555, -0.015978074, 0.00083737535, -0.016, -2.9391524e-18, -0.015978074, -0.00083737535, -0.015912352, -0.0016724555, -0.015803015, -0.0025029515)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.15901783, -0.025185948, -0.16011803, -0.016829083, -0.16077936, -0.008426089, -0.161, -2.9575217e-17, -0.16077936, 0.008426089, -0.16011803, 0.016829083, -0.15901783, 0.025185948, -0.105682656, 0.016738487, -0.10641385, 0.011184546, -0.10685336, 0.005599947, -0.107, -1.9655582e-17, -0.10685336, -0.005599947, -0.10641385, -0.011184546, -0.105682656, -0.016738487)
+
+[node name="Single14" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 14
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.09679346, 0.015330577, -0.09585846, 0.020375345, -0.09466073, 0.025364265, -0.09320354, 0.030283665, -0.09149088, 0.03512006, -0.08952745, 0.03986019, -0.08731864, 0.044491068, -0.014256105, 0.007263848, -0.014616728, 0.0065077865, -0.014937287, 0.0057338877, -0.015216906, 0.0049442723, -0.015454814, 0.004141105, -0.015650364, 0.0033265871, -0.015803015, 0.0025029515)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.15901783, 0.025185948, -0.15748176, 0.033473782, -0.15551406, 0.041669864, -0.1531201, 0.049751736, -0.15030645, 0.05769724, -0.14708081, 0.0654846, -0.14345205, 0.07309247, -0.0953377, 0.048576985, -0.09774936, 0.04352082, -0.0998931, 0.03834537, -0.10176305, 0.03306482, -0.10335406, 0.027693639, -0.1046618, 0.02224655, -0.105682656, 0.016738487)
+
+[node name="Single9" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 9
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.08731864, 0.044491068, -0.08487049, 0.049, -0.08218971, 0.053374626, -0.07928366, 0.057602953, -0.076160304, 0.061673395, -0.07282819, 0.0655748, -0.069296464, 0.069296464, -0.0113137085, 0.0113137085, -0.011890317, 0.01070609, -0.012434336, 0.010069126, -0.012944273, 0.009404564, -0.013418729, 0.008714225, -0.013856407, 0.008, -0.014256105, 0.007263848)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.14345205, 0.07309247, -0.13943009, 0.0805, -0.13502596, 0.08768689, -0.13025174, 0.09463342, -0.1251205, 0.10132058, -0.11964631, 0.10773003, -0.113844186, 0.113844186, -0.07566042, 0.07566042, -0.07951649, 0.07159698, -0.08315462, 0.06733728, -0.08656482, 0.06289302, -0.08973775, 0.058276378, -0.09266472, 0.0535, -0.0953377, 0.048576985)
+
+[node name="Single12" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 12
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.069296464, 0.069296464, -0.0655748, 0.07282819, -0.061673395, 0.076160304, -0.057602953, 0.07928366, -0.053374626, 0.08218971, -0.049, 0.08487049, -0.044491068, 0.08731864, -0.007263848, 0.014256105, -0.008, 0.013856407, -0.008714225, 0.013418729, -0.009404564, 0.012944273, -0.010069126, 0.012434336, -0.01070609, 0.011890317, -0.0113137085, 0.0113137085)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.113844186, 0.113844186, -0.10773003, 0.11964631, -0.10132058, 0.1251205, -0.09463342, 0.13025174, -0.08768689, 0.13502596, -0.0805, 0.13943009, -0.07309247, 0.14345205, -0.048576985, 0.0953377, -0.0535, 0.09266472, -0.058276378, 0.08973775, -0.06289302, 0.08656482, -0.06733728, 0.08315462, -0.07159698, 0.07951649, -0.07566042, 0.07566042)
+
+[node name="Single5" type="Area3D" parent="ScoreZones/Singles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 5
+
+[node name="Inner" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.044491068, 0.08731864, -0.03986019, 0.08952745, -0.03512006, 0.09149088, -0.030283665, 0.09320354, -0.025364265, 0.09466073, -0.020375345, 0.09585846, -0.015330577, 0.09679346, -0.0025029515, 0.015803015, -0.0033265871, 0.015650364, -0.004141105, 0.015454814, -0.0049442723, 0.015216906, -0.0057338877, 0.014937287, -0.0065077865, 0.014616728, -0.007263848, 0.014256105)
+
+[node name="Outer" type="CollisionPolygon3D" parent="ScoreZones/Singles/Single5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07309247, 0.14345205, -0.0654846, 0.14708081, -0.05769724, 0.15030645, -0.049751736, 0.1531201, -0.041669864, 0.15551406, -0.033473782, 0.15748176, -0.025185948, 0.15901783, -0.016738487, 0.105682656, -0.02224655, 0.1046618, -0.027693639, 0.10335406, -0.03306482, 0.10176305, -0.03834537, 0.0998931, -0.04352082, 0.09774936, -0.048576985, 0.0953377)
+
+[node name="Doubles" type="Node3D" parent="ScoreZones"]
+
+[node name="Double20" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 40
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.026593858, 0.16790703, -0.01776984, 0.16906872, -0.008897113, 0.16976702, 0, 0.17, 0.008897113, 0.16976702, 0.01776984, 0.16906872, 0.026593858, 0.16790703, 0.025185948, 0.15901783, 0.016829083, 0.16011803, 0.008426089, 0.16077936, 0, 0.161, -0.008426089, 0.16077936, -0.016829083, 0.16011803, -0.025185948, 0.15901783)
+
+[node name="Double1" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 2
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.026593858, 0.16790703, 0.035344988, 0.1662851, 0.043999236, 0.16420738, 0.052532893, 0.16167961, 0.060922552, 0.15870868, 0.06914523, 0.15530272, 0.07717838, 0.15147111, 0.07309247, 0.14345205, 0.0654846, 0.14708081, 0.05769724, 0.15030645, 0.049751736, 0.1531201, 0.041669864, 0.15551406, 0.033473782, 0.15748176, 0.025185948, 0.15901783)
+
+[node name="Double18" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 36
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07717838, 0.15147111, 0.085, 0.14722432, 0.09258864, 0.142574, 0.09992349, 0.13753289, 0.10698447, 0.13211481, 0.11375221, 0.12633462, 0.12020815, 0.12020815, 0.113844186, 0.113844186, 0.10773003, 0.11964631, 0.10132058, 0.1251205, 0.09463342, 0.13025174, 0.08768689, 0.13502596, 0.0805, 0.13943009, 0.07309247, 0.14345205)
+
+[node name="Double4" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 8
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.12020815, 0.12020815, 0.12633462, 0.11375221, 0.13211481, 0.10698447, 0.13753289, 0.09992349, 0.142574, 0.09258864, 0.14722432, 0.085, 0.15147111, 0.07717838, 0.14345205, 0.07309247, 0.13943009, 0.0805, 0.13502596, 0.08768689, 0.13025174, 0.09463342, 0.1251205, 0.10132058, 0.11964631, 0.10773003, 0.113844186, 0.113844186)
+
+[node name="Double13" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 26
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.15147111, 0.07717838, 0.15530272, 0.06914523, 0.15870868, 0.060922552, 0.16167961, 0.052532893, 0.16420738, 0.043999236, 0.1662851, 0.035344988, 0.16790703, 0.026593858, 0.15901783, 0.025185948, 0.15748176, 0.033473782, 0.15551406, 0.041669864, 0.1531201, 0.049751736, 0.15030645, 0.05769724, 0.14708081, 0.0654846, 0.14345205, 0.07309247)
+
+[node name="Double6" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 12
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.16790703, 0.026593858, 0.16906872, 0.01776984, 0.16976702, 0.008897113, 0.17, 1.0409498e-17, 0.16976702, -0.008897113, 0.16906872, -0.01776984, 0.16790703, -0.026593858, 0.15901783, -0.025185948, 0.16011803, -0.016829083, 0.16077936, -0.008426089, 0.161, 9.858407e-18, 0.16077936, 0.008426089, 0.16011803, 0.016829083, 0.15901783, 0.025185948)
+
+[node name="Double10" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 20
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.16790703, -0.026593858, 0.1662851, -0.035344988, 0.16420738, -0.043999236, 0.16167961, -0.052532893, 0.15870868, -0.060922552, 0.15530272, -0.06914523, 0.15147111, -0.07717838, 0.14345205, -0.07309247, 0.14708081, -0.0654846, 0.15030645, -0.05769724, 0.1531201, -0.049751736, 0.15551406, -0.041669864, 0.15748176, -0.033473782, 0.15901783, -0.025185948)
+
+[node name="Double15" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 30
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.15147111, -0.07717838, 0.14722432, -0.085, 0.142574, -0.09258864, 0.13753289, -0.09992349, 0.13211481, -0.10698447, 0.12633462, -0.11375221, 0.12020815, -0.12020815, 0.113844186, -0.113844186, 0.11964631, -0.10773003, 0.1251205, -0.10132058, 0.13025174, -0.09463342, 0.13502596, -0.08768689, 0.13943009, -0.0805, 0.14345205, -0.07309247)
+
+[node name="Double2" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 4
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.12020815, -0.12020815, 0.11375221, -0.12633462, 0.10698447, -0.13211481, 0.09992349, -0.13753289, 0.09258864, -0.142574, 0.085, -0.14722432, 0.07717838, -0.15147111, 0.07309247, -0.14345205, 0.0805, -0.13943009, 0.08768689, -0.13502596, 0.09463342, -0.13025174, 0.10132058, -0.1251205, 0.10773003, -0.11964631, 0.113844186, -0.113844186)
+
+[node name="Double17" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 34
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07717838, -0.15147111, 0.06914523, -0.15530272, 0.060922552, -0.15870868, 0.052532893, -0.16167961, 0.043999236, -0.16420738, 0.035344988, -0.1662851, 0.026593858, -0.16790703, 0.025185948, -0.15901783, 0.033473782, -0.15748176, 0.041669864, -0.15551406, 0.049751736, -0.1531201, 0.05769724, -0.15030645, 0.0654846, -0.14708081, 0.07309247, -0.14345205)
+
+[node name="Double3" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 6
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.026593858, -0.16790703, 0.01776984, -0.16906872, 0.008897113, -0.16976702, 2.0818996e-17, -0.17, -0.008897113, -0.16976702, -0.01776984, -0.16906872, -0.026593858, -0.16790703, -0.025185948, -0.15901783, -0.016829083, -0.16011803, -0.008426089, -0.16077936, 1.9716814e-17, -0.161, 0.008426089, -0.16077936, 0.016829083, -0.16011803, 0.025185948, -0.15901783)
+
+[node name="Double19" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 38
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.026593858, -0.16790703, -0.035344988, -0.1662851, -0.043999236, -0.16420738, -0.052532893, -0.16167961, -0.060922552, -0.15870868, -0.06914523, -0.15530272, -0.07717838, -0.15147111, -0.07309247, -0.14345205, -0.0654846, -0.14708081, -0.05769724, -0.15030645, -0.049751736, -0.1531201, -0.041669864, -0.15551406, -0.033473782, -0.15748176, -0.025185948, -0.15901783)
+
+[node name="Double7" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 14
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07717838, -0.15147111, -0.085, -0.14722432, -0.09258864, -0.142574, -0.09992349, -0.13753289, -0.10698447, -0.13211481, -0.11375221, -0.12633462, -0.12020815, -0.12020815, -0.113844186, -0.113844186, -0.10773003, -0.11964631, -0.10132058, -0.1251205, -0.09463342, -0.13025174, -0.08768689, -0.13502596, -0.0805, -0.13943009, -0.07309247, -0.14345205)
+
+[node name="Double16" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 32
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.12020815, -0.12020815, -0.12633462, -0.11375221, -0.13211481, -0.10698447, -0.13753289, -0.09992349, -0.142574, -0.09258864, -0.14722432, -0.085, -0.15147111, -0.07717838, -0.14345205, -0.07309247, -0.13943009, -0.0805, -0.13502596, -0.08768689, -0.13025174, -0.09463342, -0.1251205, -0.10132058, -0.11964631, -0.10773003, -0.113844186, -0.113844186)
+
+[node name="Double8" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 16
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.15147111, -0.07717838, -0.15530272, -0.06914523, -0.15870868, -0.060922552, -0.16167961, -0.052532893, -0.16420738, -0.043999236, -0.1662851, -0.035344988, -0.16790703, -0.026593858, -0.15901783, -0.025185948, -0.15748176, -0.033473782, -0.15551406, -0.041669864, -0.1531201, -0.049751736, -0.15030645, -0.05769724, -0.14708081, -0.0654846, -0.14345205, -0.07309247)
+
+[node name="Double11" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 22
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.16790703, -0.026593858, -0.16906872, -0.01776984, -0.16976702, -0.008897113, -0.17, -3.1228493e-17, -0.16976702, 0.008897113, -0.16906872, 0.01776984, -0.16790703, 0.026593858, -0.15901783, 0.025185948, -0.16011803, 0.016829083, -0.16077936, 0.008426089, -0.161, -2.9575217e-17, -0.16077936, -0.008426089, -0.16011803, -0.016829083, -0.15901783, -0.025185948)
+
+[node name="Double14" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 28
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.16790703, 0.026593858, -0.1662851, 0.035344988, -0.16420738, 0.043999236, -0.16167961, 0.052532893, -0.15870868, 0.060922552, -0.15530272, 0.06914523, -0.15147111, 0.07717838, -0.14345205, 0.07309247, -0.14708081, 0.0654846, -0.15030645, 0.05769724, -0.1531201, 0.049751736, -0.15551406, 0.041669864, -0.15748176, 0.033473782, -0.15901783, 0.025185948)
+
+[node name="Double9" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 18
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.15147111, 0.07717838, -0.14722432, 0.085, -0.142574, 0.09258864, -0.13753289, 0.09992349, -0.13211481, 0.10698447, -0.12633462, 0.11375221, -0.12020815, 0.12020815, -0.113844186, 0.113844186, -0.11964631, 0.10773003, -0.1251205, 0.10132058, -0.13025174, 0.09463342, -0.13502596, 0.08768689, -0.13943009, 0.0805, -0.14345205, 0.07309247)
+
+[node name="Double12" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 24
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.12020815, 0.12020815, -0.11375221, 0.12633462, -0.10698447, 0.13211481, -0.09992349, 0.13753289, -0.09258864, 0.142574, -0.085, 0.14722432, -0.07717838, 0.15147111, -0.07309247, 0.14345205, -0.0805, 0.13943009, -0.08768689, 0.13502596, -0.09463342, 0.13025174, -0.10132058, 0.1251205, -0.10773003, 0.11964631, -0.113844186, 0.113844186)
+
+[node name="Double5" type="Area3D" parent="ScoreZones/Doubles"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 10
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Doubles/Double5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07717838, 0.15147111, -0.06914523, 0.15530272, -0.060922552, 0.15870868, -0.052532893, 0.16167961, -0.043999236, 0.16420738, -0.035344988, 0.1662851, -0.026593858, 0.16790703, -0.025185948, 0.15901783, -0.033473782, 0.15748176, -0.041669864, 0.15551406, -0.049751736, 0.1531201, -0.05769724, 0.15030645, -0.0654846, 0.14708081, -0.07309247, 0.14345205)
+
+[node name="Triples" type="Node3D" parent="ScoreZones"]
+
+[node name="Triple20" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 60
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.016738487, 0.105682656, -0.011184546, 0.10641385, -0.005599947, 0.10685336, 0, 0.107, 0.005599947, 0.10685336, 0.011184546, 0.10641385, 0.016738487, 0.105682656, 0.015330577, 0.09679346, 0.010243789, 0.097463146, 0.0051289233, 0.097865686, 0, 0.098, -0.0051289233, 0.097865686, -0.010243789, 0.097463146, -0.015330577, 0.09679346)
+
+[node name="Triple1" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 3
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.016738487, 0.105682656, 0.02224655, 0.1046618, 0.027693639, 0.10335406, 0.03306482, 0.10176305, 0.03834537, 0.0998931, 0.04352082, 0.09774936, 0.048576985, 0.0953377, 0.044491068, 0.08731864, 0.03986019, 0.08952745, 0.03512006, 0.09149088, 0.030283665, 0.09320354, 0.025364265, 0.09466073, 0.020375345, 0.09585846, 0.015330577, 0.09679346)
+
+[node name="Triple18" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 54
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.048576985, 0.0953377, 0.0535, 0.09266472, 0.058276378, 0.08973775, 0.06289302, 0.08656482, 0.06733728, 0.08315462, 0.07159698, 0.07951649, 0.07566042, 0.07566042, 0.069296464, 0.069296464, 0.0655748, 0.07282819, 0.061673395, 0.076160304, 0.057602953, 0.07928366, 0.053374626, 0.08218971, 0.049, 0.08487049, 0.044491068, 0.08731864)
+
+[node name="Triple4" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 12
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07566042, 0.07566042, 0.07951649, 0.07159698, 0.08315462, 0.06733728, 0.08656482, 0.06289302, 0.08973775, 0.058276378, 0.09266472, 0.0535, 0.0953377, 0.048576985, 0.08731864, 0.044491068, 0.08487049, 0.049, 0.08218971, 0.053374626, 0.07928366, 0.057602953, 0.076160304, 0.061673395, 0.07282819, 0.0655748, 0.069296464, 0.069296464)
+
+[node name="Triple13" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 39
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.0953377, 0.048576985, 0.09774936, 0.04352082, 0.0998931, 0.03834537, 0.10176305, 0.03306482, 0.10335406, 0.027693639, 0.1046618, 0.02224655, 0.105682656, 0.016738487, 0.09679346, 0.015330577, 0.09585846, 0.020375345, 0.09466073, 0.025364265, 0.09320354, 0.030283665, 0.09149088, 0.03512006, 0.08952745, 0.03986019, 0.08731864, 0.044491068)
+
+[node name="Triple6" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 18
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.105682656, 0.016738487, 0.10641385, 0.011184546, 0.10685336, 0.005599947, 0.107, 6.5518606e-18, 0.10685336, -0.005599947, 0.10641385, -0.011184546, 0.105682656, -0.016738487, 0.09679346, -0.015330577, 0.097463146, -0.010243789, 0.097865686, -0.0051289233, 0.098, 6.0007693e-18, 0.097865686, 0.0051289233, 0.097463146, 0.010243789, 0.09679346, 0.015330577)
+
+[node name="Triple10" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 30
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.105682656, -0.016738487, 0.1046618, -0.02224655, 0.10335406, -0.027693639, 0.10176305, -0.03306482, 0.0998931, -0.03834537, 0.09774936, -0.04352082, 0.0953377, -0.048576985, 0.08731864, -0.044491068, 0.08952745, -0.03986019, 0.09149088, -0.03512006, 0.09320354, -0.030283665, 0.09466073, -0.025364265, 0.09585846, -0.020375345, 0.09679346, -0.015330577)
+
+[node name="Triple15" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 45
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.0953377, -0.048576985, 0.09266472, -0.0535, 0.08973775, -0.058276378, 0.08656482, -0.06289302, 0.08315462, -0.06733728, 0.07951649, -0.07159698, 0.07566042, -0.07566042, 0.069296464, -0.069296464, 0.07282819, -0.0655748, 0.076160304, -0.061673395, 0.07928366, -0.057602953, 0.08218971, -0.053374626, 0.08487049, -0.049, 0.08731864, -0.044491068)
+
+[node name="Triple2" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 6
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.07566042, -0.07566042, 0.07159698, -0.07951649, 0.06733728, -0.08315462, 0.06289302, -0.08656482, 0.058276378, -0.08973775, 0.0535, -0.09266472, 0.048576985, -0.0953377, 0.044491068, -0.08731864, 0.049, -0.08487049, 0.053374626, -0.08218971, 0.057602953, -0.07928366, 0.061673395, -0.076160304, 0.0655748, -0.07282819, 0.069296464, -0.069296464)
+
+[node name="Triple17" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 51
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.048576985, -0.0953377, 0.04352082, -0.09774936, 0.03834537, -0.0998931, 0.03306482, -0.10176305, 0.027693639, -0.10335406, 0.02224655, -0.1046618, 0.016738487, -0.105682656, 0.015330577, -0.09679346, 0.020375345, -0.09585846, 0.025364265, -0.09466073, 0.030283665, -0.09320354, 0.03512006, -0.09149088, 0.03986019, -0.08952745, 0.044491068, -0.08731864)
+
+[node name="Triple3" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 9
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.016738487, -0.105682656, 0.011184546, -0.10641385, 0.005599947, -0.10685336, 1.3103721e-17, -0.107, -0.005599947, -0.10685336, -0.011184546, -0.10641385, -0.016738487, -0.105682656, -0.015330577, -0.09679346, -0.010243789, -0.097463146, -0.0051289233, -0.097865686, 1.2001539e-17, -0.098, 0.0051289233, -0.097865686, 0.010243789, -0.097463146, 0.015330577, -0.09679346)
+
+[node name="Triple19" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 57
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.016738487, -0.105682656, -0.02224655, -0.1046618, -0.027693639, -0.10335406, -0.03306482, -0.10176305, -0.03834537, -0.0998931, -0.04352082, -0.09774936, -0.048576985, -0.0953377, -0.044491068, -0.08731864, -0.03986019, -0.08952745, -0.03512006, -0.09149088, -0.030283665, -0.09320354, -0.025364265, -0.09466073, -0.020375345, -0.09585846, -0.015330577, -0.09679346)
+
+[node name="Triple7" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 21
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.048576985, -0.0953377, -0.0535, -0.09266472, -0.058276378, -0.08973775, -0.06289302, -0.08656482, -0.06733728, -0.08315462, -0.07159698, -0.07951649, -0.07566042, -0.07566042, -0.069296464, -0.069296464, -0.0655748, -0.07282819, -0.061673395, -0.076160304, -0.057602953, -0.07928366, -0.053374626, -0.08218971, -0.049, -0.08487049, -0.044491068, -0.08731864)
+
+[node name="Triple16" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 48
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07566042, -0.07566042, -0.07951649, -0.07159698, -0.08315462, -0.06733728, -0.08656482, -0.06289302, -0.08973775, -0.058276378, -0.09266472, -0.0535, -0.0953377, -0.048576985, -0.08731864, -0.044491068, -0.08487049, -0.049, -0.08218971, -0.053374626, -0.07928366, -0.057602953, -0.076160304, -0.061673395, -0.07282819, -0.0655748, -0.069296464, -0.069296464)
+
+[node name="Triple8" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 24
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.0953377, -0.048576985, -0.09774936, -0.04352082, -0.0998931, -0.03834537, -0.10176305, -0.03306482, -0.10335406, -0.027693639, -0.1046618, -0.02224655, -0.105682656, -0.016738487, -0.09679346, -0.015330577, -0.09585846, -0.020375345, -0.09466073, -0.025364265, -0.09320354, -0.030283665, -0.09149088, -0.03512006, -0.08952745, -0.03986019, -0.08731864, -0.044491068)
+
+[node name="Triple11" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 33
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.105682656, -0.016738487, -0.10641385, -0.011184546, -0.10685336, -0.005599947, -0.107, -1.9655582e-17, -0.10685336, 0.005599947, -0.10641385, 0.011184546, -0.105682656, 0.016738487, -0.09679346, 0.015330577, -0.097463146, 0.010243789, -0.097865686, 0.0051289233, -0.098, -1.8002307e-17, -0.097865686, -0.0051289233, -0.097463146, -0.010243789, -0.09679346, -0.015330577)
+
+[node name="Triple14" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 42
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.105682656, 0.016738487, -0.1046618, 0.02224655, -0.10335406, 0.027693639, -0.10176305, 0.03306482, -0.0998931, 0.03834537, -0.09774936, 0.04352082, -0.0953377, 0.048576985, -0.08731864, 0.044491068, -0.08952745, 0.03986019, -0.09149088, 0.03512006, -0.09320354, 0.030283665, -0.09466073, 0.025364265, -0.09585846, 0.020375345, -0.09679346, 0.015330577)
+
+[node name="Triple9" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 27
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.0953377, 0.048576985, -0.09266472, 0.0535, -0.08973775, 0.058276378, -0.08656482, 0.06289302, -0.08315462, 0.06733728, -0.07951649, 0.07159698, -0.07566042, 0.07566042, -0.069296464, 0.069296464, -0.07282819, 0.0655748, -0.076160304, 0.061673395, -0.07928366, 0.057602953, -0.08218971, 0.053374626, -0.08487049, 0.049, -0.08731864, 0.044491068)
+
+[node name="Triple12" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 36
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.07566042, 0.07566042, -0.07159698, 0.07951649, -0.06733728, 0.08315462, -0.06289302, 0.08656482, -0.058276378, 0.08973775, -0.0535, 0.09266472, -0.048576985, 0.0953377, -0.044491068, 0.08731864, -0.049, 0.08487049, -0.053374626, 0.08218971, -0.057602953, 0.07928366, -0.061673395, 0.076160304, -0.0655748, 0.07282819, -0.069296464, 0.069296464)
+
+[node name="Triple5" type="Area3D" parent="ScoreZones/Triples"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 15
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Triples/Triple5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.048576985, 0.0953377, -0.04352082, 0.09774936, -0.03834537, 0.0998931, -0.03306482, 0.10176305, -0.027693639, 0.10335406, -0.02224655, 0.1046618, -0.016738487, 0.105682656, -0.015330577, 0.09679346, -0.020375345, 0.09585846, -0.025364265, 0.09466073, -0.030283665, 0.09320354, -0.03512006, 0.09149088, -0.03986019, 0.08952745, -0.044491068, 0.08731864)
+
+[node name="Bulls" type="Node3D" parent="ScoreZones"]
+
+[node name="OuterBull" type="Area3D" parent="ScoreZones/Bulls"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 25
+
+[node name="Quarter1" type="CollisionPolygon3D" parent="ScoreZones/Bulls/OuterBull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0, 0.016, 0.004141105, 0.015454814, 0.008, 0.013856407, 0.0113137085, 0.0113137085, 0.013856407, 0.008, 0.015454814, 0.004141105, 0.016, 9.797176e-19, 0.008, 4.898588e-19, 0.007727407, 0.0020705524, 0.0069282036, 0.004, 0.0056568542, 0.0056568542, 0.004, 0.0069282036, 0.0020705524, 0.007727407, 0, 0.008)
+
+[node name="Quarter2" type="CollisionPolygon3D" parent="ScoreZones/Bulls/OuterBull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0.016, 9.797176e-19, 0.015454814, -0.004141105, 0.013856407, -0.008, 0.0113137085, -0.0113137085, 0.008, -0.013856407, 0.004141105, -0.015454814, 1.9594352e-18, -0.016, 9.797176e-19, -0.008, 0.0020705524, -0.007727407, 0.004, -0.0069282036, 0.0056568542, -0.0056568542, 0.0069282036, -0.004, 0.007727407, -0.0020705524, 0.008, 4.898588e-19)
+
+[node name="Quarter3" type="CollisionPolygon3D" parent="ScoreZones/Bulls/OuterBull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(1.9594352e-18, -0.016, -0.004141105, -0.015454814, -0.008, -0.013856407, -0.0113137085, -0.0113137085, -0.013856407, -0.008, -0.015454814, -0.004141105, -0.016, -2.9391524e-18, -0.008, -1.4695762e-18, -0.007727407, -0.0020705524, -0.0069282036, -0.004, -0.0056568542, -0.0056568542, -0.004, -0.0069282036, -0.0020705524, -0.007727407, 9.797176e-19, -0.008)
+
+[node name="Quarter4" type="CollisionPolygon3D" parent="ScoreZones/Bulls/OuterBull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(-0.016, -2.9391524e-18, -0.015454814, 0.004141105, -0.013856407, 0.008, -0.0113137085, 0.0113137085, -0.008, 0.013856407, -0.004141105, 0.015454814, -3.9188703e-18, 0.016, -1.9594352e-18, 0.008, -0.0020705524, 0.007727407, -0.004, 0.0069282036, -0.0056568542, 0.0056568542, -0.0069282036, 0.004, -0.007727407, 0.0020705524, -0.008, -1.4695762e-18)
+
+[node name="Bullseye" type="Area3D" parent="ScoreZones/Bulls"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_l0t0e")
+points = 50
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="ScoreZones/Bulls/Bullseye"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+depth = 0.01
+polygon = PackedVector2Array(0, 0.008, 0.0020705524, 0.007727407, 0.004, 0.0069282036, 0.0056568542, 0.0056568542, 0.0069282036, 0.004, 0.007727407, 0.0020705524, 0.008, 4.898588e-19, 0.007727407, -0.0020705524, 0.0069282036, -0.004, 0.0056568542, -0.0056568542, 0.004, -0.0069282036, 0.0020705524, -0.007727407, 9.797176e-19, -0.008, -0.0020705524, -0.007727407, -0.004, -0.0069282036, -0.0056568542, -0.0056568542, -0.0069282036, -0.004, -0.007727407, -0.0020705524, -0.008, -1.4695762e-18, -0.007727407, 0.0020705524, -0.0069282036, 0.004, -0.0056568542, 0.0056568542, -0.004, 0.0069282036, -0.0020705524, 0.007727407)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+enabled = false
+target_position = Vector3(0, 0, -10)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="ThrowSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="ThrownDarts" type="Node3D" parent="."]
+
+[node name="ScoreUI" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="SubViewport" type="SubViewport" parent="ScoreUI"]
+own_world_3d = true
+use_hdr_2d = true
+size = Vector2i(1024, 512)
+size_2d_override = Vector2i(512, 256)
+size_2d_override_stretch = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="ScoreUI/SubViewport"]
+environment = SubResource("Environment_f40ic")
+
+[node name="Background" type="ColorRect" parent="ScoreUI/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreUI/SubViewport"]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 480.0
+offset_bottom = 160.0
+
+[node name="TotalLabel" type="Label" parent="ScoreUI/SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(2.6, 1.1, 0.25, 1)
+theme_override_fonts/font = ExtResource("5_g25qx")
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="GainedLabel" type="Label" parent="ScoreUI/SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(2.6, 1.1, 0.25, 1)
+theme_override_fonts/font = ExtResource("5_g25qx")
+theme_override_font_sizes/font_size = 44
+text = "+20"
+
+[node name="TextureRect" type="TextureRect" parent="ScoreUI"]
+material = SubResource("CanvasItemMaterial_cufeg")
+offset_right = 512.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("ViewportTexture_1hjbx")
+expand_mode = 1
