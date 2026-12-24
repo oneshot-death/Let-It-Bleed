@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://cqgqwprtf4ys7"]
+[gd_scene load_steps=11 format=3 uid="uid://cqgqwprtf4ys7"]
 
 [ext_resource type="Script" uid="uid://dqpq73mkcw02v" path="res://Levels/darts.gd" id="1_7qyie"]
 [ext_resource type="PackedScene" uid="uid://cgmnm3jrjrrtp" path="res://Levels/dart_marker.tscn" id="2_6vgo8"]
+[ext_resource type="Material" uid="uid://bynksvxc1835w" path="res://Levels/dart_marker_latest.tres" id="6_latest"]
 [ext_resource type="PackedScene" uid="uid://g0rrfwspioyo" path="res://Assets/Darts/dartboard.glb" id="3_87g38"]
 [ext_resource type="Script" uid="uid://lh62pepb2fm8" path="res://Levels/score_zone.gd" id="4_l0t0e"]
 [ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="5_g25qx"]
@@ -31,6 +32,7 @@ viewport_path = NodePath("ScoreUI/SubViewport")
 [node name="Darts" type="Node3D"]
 script = ExtResource("1_7qyie")
 dart_scene = ExtResource("2_6vgo8")
+latest_material = ExtResource("6_latest")
 
 [node name="Board" type="Node3D" parent="." instance=ExtResource("3_87g38")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0125)

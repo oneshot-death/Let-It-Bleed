@@ -112,12 +112,13 @@ The only scene changes in code are house -> PC -> house, plus Restart and the co
 - The game reads dialogue from `Dialogues/dialogue.json`. The `dialogue_manager` addon is not enabled, and `professor_lines.dialogue` is not used by any scene or script.
 
 ### Darts (`Levels/darts.tscn`, `Levels/darts.gd`)
+- Every value the user can tune, and how, is in `docs/darts_tuning.md`. Update it when one is added or its default changes.
 - Placed in the house as `Hall/Darts`, at scale 2. Scale the root evenly and nothing else: throw distance, sway, hidden offset, score zones and darts all scale with it. The board faces the root's +Z.
 - Flow: look at the board within `interact_distance` and press `interaction` (E). The player moves to `ThrowSpot` (X/Z only) and keeps their view. Holding `Select` (LMB) sways the camera, releasing it throws, and `exit` (Esc) ends the game. It is endless, and the score resets each time it starts.
 - `player.movement_locked` stops walking and the Esc mouse release, but mouse look keeps working. Sway only changes `Camera3D.position.x`, so aiming can't cancel it.
 - `throw_offset` is fixed and hidden on purpose: the player learns it by playing. Don't randomise it, and don't add a reticle.
 - Scoring: `RayCast3D` hits one of 62 `Area3D`s under `ScoreZones` (`Levels/score_zone.gd`) and reads its `points`. The zones are on collision layer 2 and match the board's texture. Their shapes are full wedges and discs stacked in thin layers, with the bullseye in front, so the front one wins. Don't cut them into rings: Godot splits concave shapes and leaves gaps that score +0.
-- Hits are shown by `Levels/dart_marker.tscn` (a quad using `Shaders/dart_marker.gdshader`), set as `dart_scene`. `Assets/Darts/dart.glb` is not used at the moment.
+- Hits are shown by `Levels/dart_marker.tscn` (a quad using `Shaders/dart_marker.gdshader`), set as `dart_scene`. The most recent one is blue (`Levels/dart_marker_latest.tres`, set as `latest_material`). `Assets/Darts/dart.glb` is not used at the moment.
 - The score labels glow because they are drawn in their own `SubViewport` with a Canvas-background environment. The house's environment doesn't make 2D text glow.
 
 ## MCQ minigame (`Levels/test.tscn`, `Levels/test.gd`)

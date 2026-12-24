@@ -1,13 +1,15 @@
 extends Node3D
 
-#Distances are in metres at scale 1, so scaling the root node scales the whole minigame
+#What each value does and how to change it: docs/darts_tuning.md
+#sway_amplitude and throw_offset are in metres at scale 1, so they grow with the root node
 @export var sway_amplitude:float=0.06
 @export var sway_speed:float=0.55 #full left-right cycles per second
 @export var throw_offset:Vector2=Vector2(-0.0175,-0.012) #hidden from the player, same every throw
 @export var min_hold_time:float=0.15 #shorter clicks don't throw
-@export var interact_distance:float=3.0
+@export var interact_distance:float=3.0 #real metres, ignores the scale
 @export var max_darts:int=6
 @export var dart_scene:PackedScene
+@export var latest_material:ShaderMaterial #colour of the most recent marker
 
 @onready var player=get_tree().get_first_node_in_group("player")
 @onready var ray:RayCast3D=$RayCast3D
@@ -20,6 +22,7 @@ extends Node3D
 var playing:bool=false
 var hold_time:float=0.0
 var total:int=0
+var latest_marker:MeshInstance3D
 
 func _process(delta: float) -> void:
 	#sways only while LMB is held; the mouse can still aim because it turns the player instead
@@ -48,6 +51,7 @@ func start_game() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	for dart in thrown_darts.get_children():
 		dart.queue_free()
+	latest_marker=null
 	total=0
 	gained_label.text=""
 	total_label.text="0"
@@ -88,5 +92,11 @@ func stick_dart() -> void:
 	dart.global_position=ray.get_collision_point()
 	#lies flat against whatever it hit
 	dart.look_at(dart.global_position-ray.get_collision_normal(),player.camera.global_basis.y)
-	if thrown_darts.get_child_count()>max_darts:
-		thrown_darts.get_child(0).queue_free()
+	#the previous marker goes back to its own colour
+	if latest_marker:
+		latest_marker.material_override=null
+	latest_marker=dart.get_node("MeshInstance3D")
+	latest_marker.material_override=latest_material
+	#remove the oldest markers above the limit
+	for i in thrown_darts.get_child_count()-max_darts:
+		thrown_darts.get_child(i).queue_free()
