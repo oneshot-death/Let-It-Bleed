@@ -16,8 +16,6 @@ extends Node3D
 @onready var throw_spot:Marker3D=$ThrowSpot
 @onready var thrown_darts:Node3D=$ThrownDarts
 @onready var score_ui:CanvasLayer=$ScoreUI
-@onready var gained_label:Label=%GainedLabel
-@onready var total_label:Label=%TotalLabel
 
 var playing:bool=false
 var hold_time:float=0.0
@@ -53,9 +51,7 @@ func start_game() -> void:
 		dart.queue_free()
 	latest_marker=null
 	total=0
-	gained_label.text=""
-	total_label.text="0"
-	score_ui.visible=true
+	score_ui.show_text("0","")
 	playing=true
 
 func stop_game() -> void:
@@ -81,8 +77,7 @@ func throw_dart() -> void:
 	var hit=ray.get_collider()
 	var points:int=hit.points if hit is ScoreZone else 0
 	total+=points
-	gained_label.text="+%d" % points
-	total_label.text=str(total)
+	score_ui.show_text(str(total),"+%d" % points)
 	if hit:
 		stick_dart()
 

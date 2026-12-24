@@ -1,0 +1,168 @@
+[gd_scene load_steps=19 format=3 uid="uid://vhfkkqpep5eb"]
+
+[ext_resource type="Script" uid="uid://bwl268htmndco" path="res://Levels/maze.gd" id="1_maze"]
+[ext_resource type="PackedScene" uid="uid://i4yoq6emlwol" path="res://Assets/Maze/maze_hard.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://ncqjhyrgaaq5" path="res://UI/glow_labels.tscn" id="3_glow"]
+
+[sub_resource type="PhysicsMaterial" id="maze_physics"]
+friction = 0.35
+bounce = 0.1
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(17.2, 0.24, 17.2)
+
+[sub_resource type="SphereShape3D" id="ball_shape"]
+radius = 0.22
+
+[sub_resource type="StandardMaterial3D" id="ball_mat"]
+albedo_color = Color(0.85, 0.87, 0.9, 1)
+metallic = 1.0
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="start_mat"]
+albedo_color = Color(0.2, 0.75, 0.3, 1)
+metallic = 0.0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="goal_mat"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+metallic = 0.0
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="ball_mesh"]
+material = SubResource("ball_mat")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="BoxShape3D" id="stop_shape"]
+size = Vector3(0.57, 0.545, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="wall_mat"]
+albedo_color = Color(0.3, 0.17, 0.09, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="stop_mesh"]
+material = SubResource("wall_mat")
+size = Vector3(0.57, 0.545, 0.8)
+
+[sub_resource type="CylinderMesh" id="start_mesh"]
+material = SubResource("start_mat")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.004
+
+[sub_resource type="CylinderMesh" id="goal_mesh"]
+material = SubResource("goal_mat")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.004
+
+[sub_resource type="BoxShape3D" id="board_shape"]
+size = Vector3(0.34, 0.012, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="pedestal_mat"]
+albedo_color = Color(0.25, 0.27, 0.3, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="pedestal_mesh"]
+material = SubResource("pedestal_mat")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.05
+
+[node name="Maze" type="Node3D"]
+script = ExtResource("1_maze")
+
+[node name="Physics" type="Node3D" parent="."]
+top_level = true
+
+[node name="MazeCollision" parent="Physics" instance=ExtResource("2_model")]
+visible = false
+
+[node name="StaticBody3D" parent="Physics/MazeCollision/Walls" index="0"]
+collision_layer = 4
+collision_mask = 0
+physics_material_override = SubResource("maze_physics")
+
+[node name="FloorBody" type="StaticBody3D" parent="Physics"]
+collision_layer = 4
+collision_mask = 0
+physics_material_override = SubResource("maze_physics")
+
+[node name="Floor" type="CollisionShape3D" parent="Physics/FloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("floor_shape")
+
+[node name="StartStop" type="CollisionShape3D" parent="Physics/FloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.095, 0.2725, 2.89)
+shape = SubResource("stop_shape")
+
+[node name="Ball" type="RigidBody3D" parent="Physics"]
+collision_layer = 4
+collision_mask = 4
+physics_material_override = SubResource("maze_physics")
+can_sleep = false
+continuous_cd = true
+linear_damp = 0.4
+angular_damp = 0.3
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Physics/Ball"]
+shape = SubResource("ball_shape")
+
+[node name="StartPoint" type="Marker3D" parent="Physics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.245, 2.89)
+
+[node name="GoalPoint" type="Marker3D" parent="Physics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.595, 0.02, 7.379)
+
+[node name="BoardBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoardBody"]
+shape = SubResource("board_shape")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("pedestal_mesh")
+
+[node name="TiltPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Board" type="Node3D" parent="TiltPivot"]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)
+
+[node name="MazeModel" parent="TiltPivot/Board" instance=ExtResource("2_model")]
+
+[node name="StaticBody3D" parent="TiltPivot/Board/MazeModel/Walls" index="0"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="StartMarker" type="MeshInstance3D" parent="TiltPivot/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.025, 2.89)
+mesh = SubResource("start_mesh")
+
+[node name="StartStop" type="MeshInstance3D" parent="TiltPivot/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.095, 0.2725, 2.89)
+mesh = SubResource("stop_mesh")
+
+[node name="GoalHole" type="MeshInstance3D" parent="TiltPivot/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.595, 0.025, 7.379)
+mesh = SubResource("goal_mesh")
+
+[node name="BallMesh" type="MeshInstance3D" parent="TiltPivot/Board"]
+mesh = SubResource("ball_mesh")
+
+[node name="MazeCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.3, 0)
+near = 0.01
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+enabled = false
+target_position = Vector3(0, 0, -10)
+
+[node name="TimeUI" parent="." instance=ExtResource("3_glow")]
+
+[editable path="Physics/MazeCollision"]
+[editable path="TiltPivot/Board/MazeModel"]

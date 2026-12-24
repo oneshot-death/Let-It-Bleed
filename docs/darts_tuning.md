@@ -41,13 +41,14 @@ The house version is at scale 2, so `ThrowSpot`, `sway_amplitude` and `throw_off
 | Colour and glow, latest hit | blue | `Levels/dart_marker_latest.tres` > Shader Parameters | `darts.latest_material.set_shader_parameter("edge_color",Color(0,1,0))` |
 
 ## Score text
+The text is its own scene, `UI/glow_labels.tscn`, so the minigames can share one look. Changing it there changes every minigame that uses it. The glow code below also affects all of them, while the size and colour code only affects darts.
 
 | Value | Now | Where | Code |
 |---|---|---|---|
-| Glow | 0.2 | `ScoreUI/SubViewport/WorldEnvironment` > Environment > Glow > Intensity | `darts.get_node("ScoreUI/SubViewport/WorldEnvironment").environment.glow_intensity=0.1` |
-| Total size | 36 | `TotalLabel` > Theme Overrides > Font Sizes | `darts.total_label.add_theme_font_size_override("font_size",30)` |
-| Gained size | 44 | `GainedLabel` > Theme Overrides > Font Sizes | `darts.gained_label.add_theme_font_size_override("font_size",40)` |
-| Colour | (2.6, 1.1, 0.25) | both labels > Theme Overrides > Colors. Values above 1 are what make it glow | `darts.total_label.add_theme_color_override("font_color",Color(2.6,1.1,0.25))` |
+| Glow | 0.2 | `SubViewport/WorldEnvironment` > Environment > Glow > Intensity | `darts.score_ui.get_node("SubViewport/WorldEnvironment").environment.glow_intensity=0.1` |
+| Total size | 36 | `TopLabel` > Theme Overrides > Font Sizes | `darts.score_ui.top_label.add_theme_font_size_override("font_size",30)` |
+| Gained size | 44 | `BottomLabel` > Theme Overrides > Font Sizes | `darts.score_ui.bottom_label.add_theme_font_size_override("font_size",40)` |
+| Colour | (2.6, 1.1, 0.25) | both labels > Theme Overrides > Colors. Values above 1 are what make it glow | `darts.score_ui.top_label.add_theme_color_override("font_color",Color(2.6,1.1,0.25))` |
 
 ## Moving or resizing the board
 - Move `Hall/Darts` in the house. Its blue Z arrow must point away from the wall. Move `Hall/BulbChandelier09` with it, since that is its light.
