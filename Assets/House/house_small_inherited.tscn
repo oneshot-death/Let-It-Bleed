@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://cmr6gx04nernq"]
+[gd_scene load_steps=27 format=4 uid="uid://cmr6gx04nernq"]
 
 [ext_resource type="PackedScene" uid="uid://b2ad5ibymqupy" path="res://Assets/House/House_Small.fbx" id="1_7byhi"]
 [ext_resource type="Texture2D" uid="uid://b34utv4fh8xgr" path="res://Textures/PaintedMetal-ao.png" id="2_nw3x3"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://Assets/BedRoom/tube_light.tscn" id="14_tube"]
 [ext_resource type="PackedScene" uid="uid://cp5ite3tdw26n" path="res://Assets/Lighting/chandellier.tscn" id="15_chand"]
 [ext_resource type="PackedScene" uid="uid://0vu3c4bp7wmh" path="res://Assets/Lighting/bulb_chandelier.tscn" id="16_bulb"]
+[ext_resource type="PackedScene" uid="uid://cqgqwprtf4ys7" path="res://Levels/darts.tscn" id="17_darts"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lrc2e"]
 sky_top_color = Color(0.5058824, 0.7607843, 0.96862745, 1)
@@ -154,6 +155,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.23, 4.235, -2.34)
 
 [node name="BulbChandelier08" parent="Hall" instance=ExtResource("16_bulb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 4.235, -2.34)
+
+[node name="BulbChandelier09" parent="Hall" instance=ExtResource("16_bulb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 4.235, -12.2)
+
+[node name="Darts" parent="Hall" instance=ExtResource("17_darts")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.64, 2.6, -12.2)
 
 [node name="Bedroom" type="Node3D" parent="."]
 

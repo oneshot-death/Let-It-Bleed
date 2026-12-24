@@ -63,7 +63,7 @@ This plan is direction, not approval to build. Check anything undecided with the
 - Lighting is harsh throughout the game: the separation between lights and their surroundings must look harsh. This applies to every scene, not just the house.
 - The exact look (light shape, glow, shadow settings) is still being explored by the user. Ask before choosing values.
 
-## Architecture (as built; checked 2026-12-17)
+## Architecture (as built; checked 2026-12-23)
 This describes what the code does today, not the plan above. If it disagrees with the code, trust the code and update this section.
 
 ### How scenes connect
@@ -89,6 +89,7 @@ The only scene changes in code are house -> PC -> house, plus Restart and the co
   - `false`: mouse look and walking.
   - `true` (set by `classroom.gd`): `move_left`/`move_right` only turn the player; no walking or mouse look.
 - `rotation_speed_degrees` is misnamed: it is passed to `rotate_y()` as radians per second.
+- `movement_locked` (set by `darts.gd`) stops walking but not looking.
 - It looks for `../GameOverScreen`. The house and sandbox don't have one, so they print a "Node not found" error on load. It does no harm there, because only the Enemy can trigger a game over.
 
 ### Classroom
@@ -109,6 +110,16 @@ The only scene changes in code are house -> PC -> house, plus Restart and the co
 
 ### Dialogue
 - The game reads dialogue from `Dialogues/dialogue.json`. The `dialogue_manager` addon is not enabled, and `professor_lines.dialogue` is not used by any scene or script.
+
+### Darts (`Levels/darts.tscn`, `Levels/darts.gd`)
+- Every value the user can tune, and how, is in `docs/darts_tuning.md`. Update it when one is added or its default changes.
+- Placed in the house as `Hall/Darts`, at scale 2. Scale the root evenly and nothing else: throw distance, sway, hidden offset, score zones and darts all scale with it. The board faces the root's +Z.
+- Flow: look at the board within `interact_distance` and press `interaction` (E). The player moves to `ThrowSpot` (X/Z only) and keeps their view. Holding `Select` (LMB) sways the camera, releasing it throws, and `exit` (Esc) ends the game. It is endless, and the score resets each time it starts.
+- `player.movement_locked` stops walking and the Esc mouse release, but mouse look keeps working. Sway only changes `Camera3D.position.x`, so aiming can't cancel it.
+- `throw_offset` is fixed and hidden on purpose: the player learns it by playing. Don't randomise it, and don't add a reticle.
+- Scoring: `RayCast3D` hits one of 62 `Area3D`s under `ScoreZones` (`Levels/score_zone.gd`) and reads its `points`. The zones are on collision layer 2 and match the board's texture. Their shapes are full wedges and discs stacked in thin layers, with the bullseye in front, so the front one wins. Don't cut them into rings: Godot splits concave shapes and leaves gaps that score +0.
+- Hits are shown by `Levels/dart_marker.tscn` (a quad using `Shaders/dart_marker.gdshader`), set as `dart_scene`. The most recent one is blue (`Levels/dart_marker_latest.tres`, set as `latest_material`). `Assets/Darts/dart.glb` is not used at the moment.
+- The score labels glow because they are drawn in their own `SubViewport` with a Canvas-background environment. The house's environment doesn't make 2D text glow.
 
 ## MCQ minigame (`Levels/test.tscn`, `Levels/test.gd`)
 - Questions load from `Dialogues/questions.json`, 3 per page. `correct_index` is 0-based.

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bynksvxc1835w"]
+
+[ext_resource type="Shader" uid="uid://ds4iragsvf7qv" path="res://Shaders/dart_marker.gdshader" id="1_marker"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_marker")
+shader_parameter/centre_color = Color(0.25, 0.8, 1, 1)
+shader_parameter/edge_color = Color(0, 0.25, 1, 1)
+shader_parameter/centre_brightness = 9.0
+shader_parameter/edge_brightness = 3.5
+shader_parameter/glow_amount = 0.5
+shader_parameter/dot_size = 0.5
+shader_parameter/edge_start = 0.6
