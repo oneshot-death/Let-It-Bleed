@@ -10,6 +10,8 @@ Working rules for Claude on this project (a 3D school game built in Godot). Thes
 ## 2. The user approves every design before it ships
 - Before you implement anything substantial, propose it first: lay out the options, the trade-offs, and your suggestion.
 - This applies to gameplay/UX design **and** to code architecture (scene structure, scripts, data formats, signals, autoloads, etc.).
+- The user is knowledgeable with Godot and GDScript. Include code snippets of what would be implemented, not just descriptions.
+- Give multiple ways to implement something, each with its snippets and trade-offs. The user makes the final decision on which one to use.
 - Only build the final version once the user has explicitly agreed to the design.
 - After implementing, show what you did and ask for feedback. Don't treat a task as finished until the user signs off.
 
@@ -63,7 +65,7 @@ This plan is direction, not approval to build. Check anything undecided with the
 - Lighting is harsh throughout the game: the separation between lights and their surroundings must look harsh. This applies to every scene, not just the house.
 - The exact look (light shape, glow, shadow settings) is still being explored by the user. Ask before choosing values.
 
-## Architecture (as built; checked 2026-12-23)
+## Architecture (as built; checked 2026-12-24)
 This describes what the code does today, not the plan above. If it disagrees with the code, trust the code and update this section.
 
 ### How scenes connect
@@ -119,7 +121,17 @@ The only scene changes in code are house -> PC -> house, plus Restart and the co
 - `throw_offset` is fixed and hidden on purpose: the player learns it by playing. Don't randomise it, and don't add a reticle.
 - Scoring: `RayCast3D` hits one of 62 `Area3D`s under `ScoreZones` (`Levels/score_zone.gd`) and reads its `points`. The zones are on collision layer 2 and match the board's texture. Their shapes are full wedges and discs stacked in thin layers, with the bullseye in front, so the front one wins. Don't cut them into rings: Godot splits concave shapes and leaves gaps that score +0.
 - Hits are shown by `Levels/dart_marker.tscn` (a quad using `Shaders/dart_marker.gdshader`), set as `dart_scene`. The most recent one is blue (`Levels/dart_marker_latest.tres`, set as `latest_material`). `Assets/Darts/dart.glb` is not used at the moment.
-- The score labels glow because they are drawn in their own `SubViewport` with a Canvas-background environment. The house's environment doesn't make 2D text glow.
+- `ScoreUI` is an instance of `UI/glow_labels.tscn`, the shared minigame UI (`show_text(top,bottom)`). Style it there, not per minigame. The labels glow because they are drawn in their own `SubViewport` with a Canvas-background environment. The house's environment doesn't make 2D text glow.
+
+### Maze (`Levels/maze.tscn`, `Levels/maze.gd`)
+- Every value the user can tune, and how, is in `docs/maze_tuning.md`. Update it when one is added or its default changes.
+- Placed in the house as `Kitchen/Maze`, on the Victorian table. This is temporary: the user will choose the final place once the house is furnished. Lighting for it is also still to be decided.
+- Flow: look at it within `interact_distance` and press `interaction` (E). The view switches to `MazeCamera`, the movement actions tilt the board, `restart` (R) starts over and `exit` (Esc) leaves. The timer starts with the first movement. The best time is lost when the house reloads, which the user is fine with.
+- The tilt is faked: the ball rolls in `Physics` on a flat, invisible copy and gets a sideways force. Only `TiltPivot` tilts, and `BallMesh` copies the ball's transform.
+- `Physics` is 17 m wide, `top_level`, and alone on collision layer 3. Don't shrink it to the visible size: Godot lets bodies overlap by about 1 cm, so a 7 mm ball gets pushed through walls.
+- `BallMesh` is drawn bigger (0.3) than the ball that rolls (0.22) because the gaps only fit 0.242.
+- While playing, the player's physics and input processing are turned off, so `movement_locked` isn't used.
+- `Assets/Maze/maze_hard.glb` was exported from the hard maze in the user's own Unity project. There is no corner assist, on the user's request.
 
 ## MCQ minigame (`Levels/test.tscn`, `Levels/test.gd`)
 - Questions load from `Dialogues/questions.json`, 3 per page. `correct_index` is 0-based.

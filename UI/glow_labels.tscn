@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3 uid="uid://ncqjhyrgaaq5"]
+
+[ext_resource type="Script" uid="uid://bcoatb0jsgmdl" path="res://UI/glow_labels.gd" id="1_glow"]
+[ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="5_g25qx"]
+
+[sub_resource type="Environment" id="Environment_f40ic"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 0.0
+glow_intensity = 0.2
+glow_strength = 0.9
+glow_blend_mode = 0
+glow_hdr_threshold = 0.9
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cufeg"]
+blend_mode = 1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1hjbx"]
+viewport_path = NodePath("SubViewport")
+
+[node name="GlowLabels" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_glow")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+own_world_3d = true
+use_hdr_2d = true
+size = Vector2i(1024, 512)
+size_2d_override = Vector2i(512, 256)
+size_2d_override_stretch = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport"]
+environment = SubResource("Environment_f40ic")
+
+[node name="Background" type="ColorRect" parent="SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport"]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 480.0
+offset_bottom = 160.0
+
+[node name="TopLabel" type="Label" parent="SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(2.6, 1.1, 0.25, 1)
+theme_override_fonts/font = ExtResource("5_g25qx")
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="BottomLabel" type="Label" parent="SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(2.6, 1.1, 0.25, 1)
+theme_override_fonts/font = ExtResource("5_g25qx")
+theme_override_font_sizes/font_size = 44
+text = "0"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("CanvasItemMaterial_cufeg")
+offset_right = 512.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("ViewportTexture_1hjbx")
+expand_mode = 1
