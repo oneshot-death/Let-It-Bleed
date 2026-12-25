@@ -7,10 +7,10 @@ Everything here can be changed without touching the logic in `Levels/maze.gd`.
 - **For a certain in-game day:** set it from a script in the house scene, before the player presses E. There is no day system yet, so nothing does this today. The code column below assumes:
 
 ```gdscript
-@onready var maze=$Kitchen/Maze #from the root House node
+@onready var maze=$Kitchen/DiningSet/Maze #from the root House node
 ```
 
-If you change a value on the `Kitchen/Maze` node inside the house scene, the house keeps its own copy and ignores later changes to that value in `maze.tscn`. Pick one place, preferably `maze.tscn`.
+If you change a value on the `Kitchen/DiningSet/Maze` node inside the house scene, the house keeps its own copy and ignores later changes to that value in `maze.tscn`. Pick one place, preferably `maze.tscn`.
 
 ## Two sizes
 The ball really rolls in `Physics`, an invisible copy of the maze that is 17 m wide. What the player sees is `TiltPivot/Board`, the same maze at scale 0.02 (34 cm). Values marked "in Physics" use the big size: 1 m there is 2 cm on the visible maze.
@@ -44,7 +44,7 @@ Select the root `Maze` node.
 The text is `UI/glow_labels.tscn`, shared with darts. The running time is `TopLabel` and the best time is `BottomLabel`. To swap them, swap the two values in `update_ui()` in `Levels/maze.gd`. The best time resets when the house reloads.
 
 ## Moving or resizing the maze
-- Move or rotate `Kitchen/Maze` in the house. Its origin is the bottom of the pedestal, so put it on the surface. The top of the screen while playing is the root's -Z.
+- Move or rotate `Kitchen/DiningSet/Maze` in the house. Its origin is the bottom of the pedestal, so put it on the surface. The top of the screen while playing is the root's -Z.
 - To resize, scale only the `Maze` root, evenly on all axes. The physics isn't affected.
 - Keep the pedestal's height: without it, the tilted edge goes into the table.
 

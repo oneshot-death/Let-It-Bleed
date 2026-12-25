@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://411avmkegkl3"
-path="res://.godot/imported/victorian_long_wooden_ebony_dining_table.glb-2cdcac8e3f3ce2201660fbdb7a78007a.scn"
+path="res://.godot/imported/victorian_long_wooden_ebony_dining_table.glb-831fc166b84e7894128c78906f7351b7.scn"
 
 [deps]
 
-source_file="res:///Assets/Kitchen/victorian_long_wooden_ebony_dining_table.glb"
-dest_files=["res://.godot/imported/victorian_long_wooden_ebony_dining_table.glb-2cdcac8e3f3ce2201660fbdb7a78007a.scn"]
+source_file="res://Assets/Kitchen/victorian_long_wooden_ebony_dining_table.glb"
+dest_files=["res://.godot/imported/victorian_long_wooden_ebony_dining_table.glb-831fc166b84e7894128c78906f7351b7.scn"]
 
 [params]
 
