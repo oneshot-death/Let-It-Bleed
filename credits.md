@@ -23,3 +23,7 @@
 ## Darts
 
 - "Dart Board" (<https://sketchfab.com/3d-models/dart-board-c9f92a2dccb44a789afe1710a4c63e9b>) by Billy Jackman is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>). Modified: the darts were removed from the board, and one was made into a separate model.
+
+## Bedroom
+- "Bed 07" (<https://skfb.ly/opuS6>) by Doaa Sheha is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>).
+- "Modern Wooden Wardrobe" (<https://skfb.ly/oXn99>) by Poly Paradise-3D models is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>). Modified: only the closed wardrobe is used; the open one was removed.

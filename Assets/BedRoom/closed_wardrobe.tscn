@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="ArrayMesh" path="res://Assets/BedRoom/closed_wardrobe_mesh.res" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="wardrobe_shape"]
+size = Vector3(2, 2.336, 0.62)
+
+[node name="ClosedWardrobe" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.168, 0.31)
+shape = SubResource("wardrobe_shape")

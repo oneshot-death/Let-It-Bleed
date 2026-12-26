@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxlqe4v5d6v7u"]
+
+[ext_resource type="PackedScene" uid="uid://cvcn22102dmso" path="res://Assets/BedRoom/bed_07.glb" id="1_tr5od"]
+
+[node name="Sketchfab_Scene" instance=ExtResource("1_tr5od")]
+
+[node name="defaultMaterial" parent="Sketchfab_model/Collada visual scene group/BED_07/defaultMaterial_StaticBody" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00023084879, 0.00077207386, 5.811115e-07)
+
+[node name="defaultMaterial2" parent="Sketchfab_model/Collada visual scene group/Plane001/defaultMaterial2_StaticBody" index="0"]
+visible = false
